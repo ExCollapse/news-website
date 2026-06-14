@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Read Later{% endblock %}
+
+{% block body %}
+<h1>Read Later</h1>
+
+{% if articles is empty %}
+    <p>Your read later list is empty.</p>
+{% else %}
+    {% for article in articles %}
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px;">
+        <h2><a href="{{ path('app_article', {id: article.id}) }}">{{ article.title }}</a></h2>
+        <p><strong>Category:</strong> {{ article.category.name }}</p>
+        <p><strong>Date:</strong> {{ article.createdAt|date('Y-m-d') }}</p>
+        <a href="{{ path('read_later_remove', {id: article.id}) }}" class="btn btn-danger">Remove</a>
+    </div>
+    {% endfor %}
+{% endif %}
+
+<br>
+<a href="{{ path('app_home') }}">Back to news</a>
+{% endblock %}

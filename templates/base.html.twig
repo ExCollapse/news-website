@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}News Website{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        nav { background: #333; padding: 10px 20px; }
+        nav a { color: white; margin-right: 15px; text-decoration: none; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .error { color: red; }
+        input, textarea, select { width: 100%; padding: 8px; margin: 5px 0 15px 0; box-sizing: border-box; }
+        button, .btn { padding: 8px 16px; background: #333; color: white; border: none; cursor: pointer; text-decoration: none; }
+        .btn-danger { background: red; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{{ path('app_home') }}">Home</a>
+    {% if is_granted('ROLE_ADMIN') %}
+        <a href="{{ path('admin_articles') }}">Admin Articles</a>
+        <a href="{{ path('admin_categories') }}">Admin Categories</a>
+    {% endif %}
+    {% if is_granted('ROLE_USER') %}
+        <a href="{{ path('read_later_list') }}">Read Later</a>
+        <a href="{{ path('app_logout') }}">Logout</a>
+    {% else %}
+        <a href="{{ path('app_login') }}">Login</a>
+        <a href="{{ path('app_register') }}">Register</a>
+    {% endif %}
+</nav>
+<div class="container">
+    {% for message in app.flashes('success') %}
+        <p style="color: green;">{{ message }}</p>
+    {% endfor %}
+    {% block body %}{% endblock %}
+</div>
+</body>
+</html>

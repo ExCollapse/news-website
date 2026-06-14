@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Home{% endblock %}
+
+{% block body %}
+<h1>Latest News</h1>
+
+<form method="get" action="{{ path('app_home') }}">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search by title...">
+
+    <select name="category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+            <option value="{{ category.id }}" {% if categoryId == category.id ~ '' %}selected{% endif %}>
+                {{ category.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="sort">
+        <option value="date" {% if sort == 'date' %}selected{% endif %}>Sort by date</option>
+        <option value="title" {% if sort == 'title' %}selected{% endif %}>Sort by title</option>
+    </select>
+
+    <button type="submit" class="btn">Search</button>
+    <a href="{{ path('app_home') }}" class="btn">Reset</a>
+</form>
+
+<br>
+
+{% if articles is empty %}
+    <p>No articles found.</p>
+{% else %}
+    {% for article in articles %}
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px;">
+        {% if article.imageUrl %}
+            <img src="{{ article.imageUrl }}" alt="{{ article.title }}" style="max-width: 200px;">
+        {% endif %}
+        <h2><a href="{{ path('app_article', {id: article.id}) }}">{{ article.title }}</a></h2>
+        <p><strong>Category:</strong> {{ article.category.name }}</p>
+        <p><strong>Author:</strong> {{ article.author.email }}</p>
+        <p><strong>Date:</strong> {{ article.createdAt|date('Y-m-d') }}</p>
+        <p>{{ article.content|slice(0, 200) }}{% if article.content|length > 200 %}...{% endif %}</p>
+        <a href="{{ path('app_article', {id: article.id}) }}" class="btn">Read more</a>
+    </div>
+    {% endfor %}
+{% endif %}
+
+{% endblock %}

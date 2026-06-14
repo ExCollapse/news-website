@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add Article{% endblock %}
+
+{% block body %}
+<h1>Add New Article</h1>
+
+{{ form_start(form) }}
+    {{ form_row(form.title) }}
+    {{ form_row(form.content) }}
+    {{ form_row(form.imageUrl) }}
+    {{ form_row(form.category) }}
+    <button type="submit" class="btn">Save</button>
+{{ form_end(form) }}
+
+<br>
+<a href="{{ path('admin_articles') }}">Back to list</a>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block body %}
+<h1>{{ article.title }}</h1>
+
+{% if article.imageUrl %}
+    <img src="{{ article.imageUrl }}" alt="{{ article.title }}" style="max-width: 500px;">
+{% endif %}
+
+<p><strong>Category:</strong> {{ article.category.name }}</p>
+<p><strong>Author:</strong> {{ article.author.email }}</p>
+<p><strong>Published:</strong> {{ article.createdAt|date('Y-m-d H:i') }}</p>
+
+<hr>
+
+<p>{{ article.content }}</p>
+
+<br>
+
+{% if is_granted('ROLE_USER') %}
+    <a href="{{ path('read_later_add', {id: article.id}) }}" class="btn">Add to Read Later</a>
+{% endif %}
+
+<br><br>
+<a href="{{ path('app_home') }}">Back to news</a>
+{% endblock %}

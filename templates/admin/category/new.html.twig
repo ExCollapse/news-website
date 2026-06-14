@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Add Category{% endblock %}
+
+{% block body %}
+<h1>Add New Category</h1>
+
+{{ form_start(form) }}
+    {{ form_row(form.name) }}
+    <button type="submit" class="btn">Save</button>
+{{ form_end(form) }}
+
+<br>
+<a href="{{ path('admin_categories') }}">Back to list</a>
+{% endblock %}
